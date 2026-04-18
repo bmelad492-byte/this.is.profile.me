@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيشوي ميلاد | مصمم ومطور مواقع</title>
+  <meta name="description" content="الموقع الشخصي لبيشوي ميلاد - مصمم ومطور مواقع شاب يقدم مواقع احترافية عصرية سريعة ومتجاوبة." />
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+
+      
+    }
+    :root {
+      --bg: #07111f;
+      --bg2: #0d1b2a;
+      --surface: rgba(255,255,255,0.08);
+      --surface2: rgba(255,255,255,0.05);
+      --text: #f7fbff;
+      --muted: #bbcadc;
+      --brand: #67e8f9;
+      --brand2: #60a5fa;
+      --brand3: #a78bfa;
+      --line: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 28px;
+      --radius-sm: 20px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(96,165,250,.18), transparent 0 28%),
+        radial-gradient(circle at 88% 14%, rgba(167,139,250,.18), transparent 0 26%),
+        radial-gradient(circle at 50% 88%, rgba(103,232,249,.12), transparent 0 26%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(calc(100% - 28px), var(--max)); margin: auto; }
+
+    .bg-anim {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(4px); opacity: .5; animation: float linear infinite;
+    }
+    .orb:nth-child(1){ width:160px;height:160px;right:10%;top:85%;background:rgba(96,165,250,.20);animation-duration:18s;}
+    .orb:nth-child(2){ width:80px;height:80px;left:8%;top:92%;background:rgba(103,232,249,.18);animation-duration:13s;animation-delay:2s;}
+    .orb:nth-child(3){ width:120px;height:120px;right:38%;top:95%;background:rgba(167,139,250,.15);animation-duration:20s;animation-delay:4s;}
+    .orb:nth-child(4){ width:60px;height:60px;left:22%;top:88%;background:rgba(255,255,255,.09);animation-duration:11s;animation-delay:1s;}
+    .orb:nth-child(5){ width:140px;height:140px;right:72%;top:97%;background:rgba(103,232,249,.12);animation-duration:22s;animation-delay:5s;}
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); }
+      25% { transform: translateY(-25vh) translateX(20px) rotate(45deg); }
+      50% { transform: translateY(-50vh) translateX(-16px) rotate(90deg); }
+      75% { transform: translateY(-75vh) translateX(18px) rotate(135deg); }
+      100% { transform: translateY(-120vh) translateX(-10px) rotate(180deg); }
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 15;
+      backdrop-filter: blur(16px);
+      background: rgba(7,17,31,.58);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav {
+      min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo { display:flex; align-items:center; gap:12px; font-weight:900; }
+    .logo-mark {
+      width: 46px; height: 46px; border-radius: 16px;
+      display:grid; place-items:center; color:#08111e; font-weight:900;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 16px 32px rgba(96,165,250,.26);
+    }
+    .nav-links { display:flex; align-items:center; gap:22px; flex-wrap: wrap; color: var(--muted); font-weight:700; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn, .btn-outline {
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      min-height: 52px; padding: 0 22px; border-radius: 999px; font-weight:800;
+      transition: .25s ease; border: 1px solid transparent;
+    }
+    .btn {
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color: #07111f; box-shadow: 0 18px 40px rgba(96,165,250,.25);
+    }
+    .btn:hover, .btn-outline:hover { transform: translateY(-2px); }
+    .btn-outline { background: rgba(255,255,255,.05); border-color: var(--line); }
+
+    section { position: relative; z-index: 1; }
+    .hero { padding: 70px 0 42px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center;
+    }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:10px; padding: 12px 16px;
+      border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04);
+      color: var(--muted); font-weight:700; margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 14px; font-size: clamp(34px, 6vw, 68px); line-height: 1.08; letter-spacing: -.8px;
+    }
+    h1 .accent {
+      background: linear-gradient(135deg, #fff, var(--brand), var(--brand2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { margin: 0 0 20px; color: var(--muted); font-size: 18px; line-height: 1.95; max-width: 720px; }
+    .typing {
+      min-height: 40px; margin-bottom: 20px; font-size: 22px; font-weight: 800; color: #dff7ff;
+    }
+    .typing span { color: var(--brand); border-left: 2px solid var(--brand); padding-left: 8px; animation: blink .7s infinite; }
+    @keyframes blink { 0%,100%{border-color:transparent} 50%{border-color:var(--brand)} }
+    .actions { display:flex; gap:14px; flex-wrap: wrap; margin-bottom: 26px; }
+    .stats { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px; }
+    .stat {
+      padding: 18px; border-radius: var(--radius-sm); background: var(--surface);
+      border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .stat strong { display:block; font-size: 28px; margin-bottom: 8px; }
+    .stat span { color: var(--muted); font-size: 14px; }
+
+    .hero-card {
+      position: relative; padding: 24px; border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .hero-card::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+      background: linear-gradient(135deg, rgba(103,232,249,.75), rgba(96,165,250,.7), rgba(167,139,250,.55));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; opacity: .8;
+    }
+    .profile {
+      position: relative; aspect-ratio: 4/4.7; border-radius: 26px; overflow: hidden;
+      background: radial-gradient(circle at 50% 15%, rgba(96,165,250,.24), transparent 30%), linear-gradient(180deg, #0d2036, #112843);
+      display: grid; place-items: center;
+    }
+    .avatar {
+      width: 100%; height: 100%; display:grid; place-items:center; padding: 24px; text-align:center;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(255,255,255,.12), transparent 18%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0));
+    }
+    
+     
+    .avatar h3 { margin: 0; font-size: 32px; }
+    .avatar p { margin: 10px 0 0; color: var(--muted); line-height: 1.8; }
+    .card-badges {
+      margin-top: 16px; display:flex; flex-wrap: wrap; gap:10px;
+    }
+    .badge {
+      padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,.07);
+      border: 1px solid var(--line); color: var(--text); font-size: 14px; font-weight: 700;
+    }
+
+    .section-head { text-align:center; margin: 0 auto 28px; max-width: 760px; }
+    .section-head .mini {
+      display:inline-block; margin-bottom: 10px; color: var(--brand); font-weight: 800; letter-spacing:.2px;
+    }
+    .section-head h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 46px); }
+    .section-head p { margin:0; color: var(--muted); line-height: 1.9; }
+
+    .services, .features, .projects, .contact { padding: 54px 0; }
+    .grid-3 { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+    .card {
+      padding: 24px; border-radius: 24px; background: var(--surface2); border: 1px solid var(--line);
+      box-shadow: var(--shadow); transition: .25s ease; position: relative; overflow: hidden;
+    }
+    .card:hover { transform: translateY(-6px); background: rgba(255,255,255,.08); }
+    .card .icon {
+      width: 58px; height: 58px; border-radius: 18px; display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(103,232,249,.18), rgba(96,165,250,.22));
+      border: 1px solid rgba(255,255,255,.10); font-size: 26px; margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 22px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.9; }
+
+    .showcase {
+      margin-top: 18px; padding: 32px; border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid var(--line); box-shadow: var(--shadow); text-align:center;
+    }
+    .showcase h3 { font-size: clamp(24px, 4vw, 38px); margin: 0 0 12px; }
+    .showcase p { margin: 0 auto 20px; max-width: 760px; color: var(--muted); line-height: 1.9; }
+
+    .contact-wrap {
+      display:grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    }
+    .contact-card {
+      padding: 26px; border-radius: 24px; background: var(--surface2); border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .contact-card h3 { margin-top: 0; font-size: 24px; }
+    .contact-list { display:grid; gap: 14px; }
+    .contact-item {
+      display:flex; align-items:flex-start; gap: 14px; padding: 16px; border-radius: 18px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    }
+    .contact-item .icon { width: 48px; height: 48px; margin: 0; border-radius: 16px; flex: 0 0 auto; }
+    .contact-item strong { display:block; margin-bottom: 6px; }
+    .contact-item span, .contact-item a { color: var(--muted); word-break: break-word; }
+
+    footer {
+      padding: 26px 0 38px; text-align: center; color: var(--muted); border-top: 1px solid rgba(255,255,255,.07);
+    }
+
+    .whatsapp-float {
+      position: fixed; left: 18px; bottom: 18px; z-index: 20;
+      width: 62px; height: 62px; border-radius: 50%; display:grid; place-items:center;
+      background: linear-gradient(135deg, #25d366, #14b85a); color: #fff; font-size: 28px;
+      box-shadow: 0 20px 40px rgba(37,211,102,.35); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,.35), 0 20px 40px rgba(37,211,102,.35); }
+      70% { box-shadow: 0 0 0 16px rgba(37,211,102,0), 0 20px 40px rgba(37,211,102,.35); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0), 0 20px 40px rgba(37,211,102,.35); }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .contact-wrap, .grid-3 { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .nav { padding: 10px 0; flex-direction: column; }
+      .nav-links { justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 48px; }
+      .actions { flex-direction: column; }
+      .btn, .btn-outline { width: 100%; }
+      .card, .contact-card, .showcase, .hero-card { padding: 20px; }
+      .nav-links { gap: 12px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-anim" aria-hidden="true">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-mark">BM</div>
+        <div>
+          <div>بيشوي ميلاد</div>
+          <small style="color:var(--muted)">Bishoy.dev</small>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#features">المميزات</a>
+        <a href="#projects">الأعمال</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+      <a class="btn" href="tel:+201204780966">اتصل الآن</a>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">✨ مصمم مواقع • مطور واجهات • شغف حقيقي بالويب</div>
+        <h1>أنا <span class="accent">بيشوي ميلاد</span><br>أصمم مواقع تليق باسمك</h1>
+        <div class="typing"> انا اقدم لك تصميم مواقع احترافيه بافضل سعر ممكن<span id="typed"></span></div>
+        <p class="lead">
+          طالب في الصف الأول الثانوي، عمري 16 سنة، أحب تصميم المواقع الحديثة وصناعة تجربة شكلها قوي ومحترم وسريعة على كل الأجهزة. هدفي أن كل موقع أعمله يدي انطباع احترافي من أول نظرة ويكون واجهة تفتخر بها أمام الناس والعملاء.
+        </p>
+        <div class="actions">
+          <a class="btn" href="tel:+201204780966">📞 اتصل الآن</a>
+          <a class="btn-outline" href="https://wa.me/201204780966" target="_blank" rel="noopener">💬 راسلني واتساب</a>
+          <a class="btn-outline" href="#projects">👀 شوف أعمالي</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>16</strong><span>السن</span></div>
+          <div class="stat"><strong>100%</strong><span>اهتمام بالتفاصيل</span></div>
+          <div class="stat"><strong>24/7</strong><span>تطوير وطموح</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="profile">
+          <div class="avatar">
+
+                <img src="WhatsApp Image 2026-04-17 at 12.37.13 PM.jpeg" alt="">
+            
+              <h3>بيشوي ميلاد</h3>
+              <p>مصمم ومطور مواقع شاب، ستايل عصري، لمسة فخمة، وحب حقيقي للبرمجة والتطوير.</p>
+              <div class="card-badges">
+                <span class="badge">HTML</span>
+                <span class="badge">CSS</span>
+                <span class="badge">JavaScript</span>
+                <span class="badge">Responsive UI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="mini">خدماتي</div>
+        <h2>ماذا أقدّم لك؟</h2>
+        <p>أبني مواقع عصرية تجمع بين الجمال، السرعة، سهولة الاستخدام، والتأثير القوي على العميل من أول ثانية.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon">🎨</div>
+          <h3>تصميم مواقع احترافية</h3>
+          <p>واجهات حديثة جذابة تناسب هويتك وتظهر مشروعك بشكل قوي ومرتب وفخم.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⚡</div>
+          <h3>مواقع سريعة ومتجاوبة</h3>
+          <p>موقع يعمل بشكل ممتاز على الهاتف والتابلت والكمبيوتر بدون مشاكل أو لخبطة.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧠</div>
+          <h3>تجربة مستخدم مميزة</h3>
+          <p>تنظيم واضح للأقسام والأزرار والمحتوى لتسهيل التصفح ورفع مستوى الاحترافية.</p>
+        </article>
+        <article class="card">
+          <div class="icon">✨</div>
+          <h3>أفكار إبداعية</h3>
+          <p>ليس مجرد كود فقط، بل لمسة مختلفة وحركات أنيقة تجعل الموقع مميزًا عن غيره.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🛠️</div>
+          <h3>تعديل وتطوير المواقع</h3>
+          <p>لو عندك موقع قديم أقدر أرتبه وأحسنه وأضيف له شكل أحدث وأقوى.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📲</div>
+          <h3>أزرار تواصل مباشرة</h3>
+          <p>إضافة اتصال مباشر وواتساب وروابط تواصل بشكل واضح وسهل وسريع للعميل.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="mini">لماذا أنا؟</div>
+        <h2>مميزات تخليك تختارني</h2>
+        <p>شغل مرتب، عين على التفاصيل، وفهم جيد للشكل العصري الذي يعطي العميل ثقة من أول نظرة.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon">💎</div>
+          <h3>ستايل عصري</h3>
+          <p>ألوان قوية ولمسات حديثة تجعل الموقع يبان بمظهر غني ومرتب.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🔍</div>
+          <h3>اهتمام بالتفاصيل</h3>
+          <p>كل جزء في الموقع معمول بعناية من أول الخط لآخر زر داخل الصفحة.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🔄</div>
+          <h3>مرونة في التعديل</h3>
+          <p>سهولة تعديل المحتوى أو التطوير لاحقًا بدون تعقيد في الشكل أو التنظيم.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🚀</div>
+          <h3>واجهة قوية للعميل</h3>
+          <p>الموقع يدي انطباع محترم وفخم ويخلي مشروعك يظهر بقيمة أعلى.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🌍</div>
+          <h3>مناسب لكل المجالات</h3>
+          <p>شركات، أشخاص، تعليم، صيانة، خدمات، بورتفوليو شخصي، وصفحات هبوط.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🔥</div>
+          <h3>روح شغف حقيقية</h3>
+          <p>أنا أحب المجال فعلًا، وهذا يبان في اللمسة النهائية وفي رغبة التطوير المستمر.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div class="mini">أعمالي</div>
+        <h2>نماذج من المشاريع</h2>
+        <p>أمثلة لمجالات أقدر أنفذ فيها مواقع قوية وشيك جدًا حسب الفكرة والجمهور المستهدف.</p>
+      </div>
+      <div class="grid-3">
+      <article class="card">
+      
+        <a href="https://bmelad492-byte.github.io/Dffsyy86gu/" target="_blank">
+          <div class="icon">&#128197;</div>
+          <h3>منصه تعليمه لتنظيم وقت الدراسه</h3>
+          <p>منصه احترافيه للمدرسين والطلاب مع تقسيم واضح للمواد الدراسية</p>
+        </a>
+        </article>
+        <article class="card">
+      
+        <a href="https://bmelad492-byte.github.io/maktba/" target="_blank">
+          <div class="icon">&#128218;</div>
+          <h3>متجر بيع كتب</h3>
+          <p>منصه احترافية لعرض وبيع الكتب بتصميم عصري وسهل الاستخدام</p>
+        </a>
+        </article>
+        <article class="card">
+      
+          <a href="https://bmelad492-byte.github.io/history-first-year-secondary/" target="_blank">
+          <div class="icon">&#127963;</div>
+          <h3>اختبارات تاريخ اولي ثانوي</h3>
+          <p>موقع متخصص لعمل اختبارات تفاعليه لطلاب التاريخ بشكل مبسط</p>
+        </a>
+        </article>
+      </div>
+        <div class="showcase">
+        <h3>أنا لا أبني مجرد موقع...</h3>
+        <p>أنا أبني شكل يعرّف الناس أنت مين، ويخلي أول انطباع عنك قوي ومحترم ويعيش في دماغ اللي يشوفه. هدفي أن يكون لكل مشروع حضور واضح ولمسة مختلفة.</p>
+        <a class="btn" href="https://wa.me/201204780966" target="_blank" rel="noopener">ابدأ معايا الآن</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div class="mini">تواصل معي</div>
+        <h2>جاهز نحول فكرتك لموقع حقيقي؟</h2>
+        <p>إذا كنت تريد موقعًا شخصيًا، موقع شركة، صفحة هبوط، أو تطوير موقع موجود، تواصل معي الآن.</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-card">
+          <h3>بيانات بيشوي ميلاد</h3>
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="icon">👤</div>
+              <div><strong>الاسم</strong><span>بيشوي ميلاد</span></div>
+            </div>
+            <div class="contact-item">
+              <div class="icon">🎂</div>
+              <div><strong>السن</strong><span>16 سنة - الصف الأول الثانوي</span></div>
+            </div>
+            <div class="contact-item">
+              <div class="icon">📞</div>
+              <div><strong>رقم الهاتف</strong><a href="tel:+201204780966">+20 12 04780966</a></div>
+            </div>
+            <div class="contact-item">
+              <div class="icon">💬</div>
+              <div><strong>واتساب</strong><a href="https://wa.me/201204780966" target="_blank" rel="noopener">مراسلة مباشرة</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3>لماذا هذا الموقع مميز؟</h3>
+          <p style="color:var(--muted); line-height:1.95; margin-top:0;">
+            هذا التصميم معمول بروح قريبة جدًا من الاستايل الذي طلبته: واجهة قوية، ألوان جذابة، بطاقات زجاجية، حركة كتابة، خلفية متحركة، وأزرار تواصل سريعة. الملف عبارة عن صفحة واحدة جاهزة وتقدر تفتحها فورًا أو ترفعها على أي استضافة مجانية بسهولة.
+          </p>
+          <div class="actions" style="margin-top:20px; margin-bottom:0;">
+            <a class="btn" href="tel:+201204780966">اتصل الآن</a>
+            <a class="btn-outline" href="https://wa.me/201204780966" target="_blank" rel="noopener">واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 جميع الحقوق محفوظة - بيشوي ميلاد<br>
+      تصميم وتطوير مواقع باحتراف ولمسة مختلفة
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/201204780966" target="_blank" rel="noopener" aria-label="واتساب">✆</a>
+
+  <script>
+    function openCompetition(){
+ document.getElementById('mainSite').style.display='none';
+  document.getElementById('competitionPage').style.display='block';
+   window.scrollTo(0,0);
+   }
+
+   function backToSite(){
+    document.getElementById('competitionPage').style.display='none';
+     document.getElementById('mainSite').style.display='block';
+      window.scrollTo(0,0);
+      }
+  </script>
+</body>
+</html>
